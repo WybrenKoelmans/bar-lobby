@@ -35,9 +35,17 @@
     ],
     "tasks": [
         {
+            "label": "Install dependencies (Docker)",
+            "type": "shell",
+            "command": "docker compose run --rm bar-lobby npm ci",
+            "group": {
+                "kind": "build"
+            }
+        },
+        {
             "label": "Electron: Build (Docker)",
             "type": "shell",
-            "command": "docker compose run --rm bar-lobby npm run start",
+            "command": "docker compose run --rm bar-lobby bash -c \"npm run package && npm run build:linux\"",
             "group": {
                 "kind": "build"
             }
@@ -51,7 +59,7 @@
             }
         },
         {
-            "label": "Run Build",
+            "label": "Start AppImage",
             "type": "shell",
             "linux": {
                 "command": "./dist/BeyondAllReason-0.15.2.AppImage"

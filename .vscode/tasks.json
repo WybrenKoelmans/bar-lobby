@@ -32,5 +32,31 @@
             "name": "Electron: All",
             "configurations": ["Electron: Main", "Electron: Renderer"]
         }
+    ],
+    "tasks": [
+        {
+            "label": "Electron: Build (Docker)",
+            "type": "shell",
+            "command": "docker compose run --rm bar-lobby npm run start",
+            "group": {
+                "kind": "build"
+            }
+        },
+        {
+            "label": "Vite: Renderer (Docker)",
+            "type": "shell",
+            "command": "docker compose up",
+            "group": {
+                "kind": "build",
+            }
+        },
+        {
+            "label": "Run Build",
+            "type": "shell",
+            "linux": {
+                "command": "./dist/BeyondAllReason-0.15.2.AppImage"
+            },
+            "problemMatcher": []
+        }
     ]
 }

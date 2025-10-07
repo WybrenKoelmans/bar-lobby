@@ -1,0 +1,11 @@
+services:
+  bar-lobby:
+    build: .
+    image: bar-lobby:latest
+    container_name: bar-lobby
+    working_dir: /app
+    volumes:
+      - ./:/app
+    ports:
+      - "5173:5173" # Vite dev server
+    command: npm run vite:renderer

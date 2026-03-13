@@ -32,6 +32,8 @@ export type Lobby = {
             allyTeam: string;
             team: string;
             player: string;
+            isReady?: boolean;
+            assetStatus?: "missing" | "downloading" | "ready";
         };
     };
     spectators: {

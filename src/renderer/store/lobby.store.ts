@@ -340,6 +340,29 @@ async function requestRemoveBot(data: LobbyRemoveBotRequestData) {
     }
 }
 
+async function requestUpdate(data: LobbyUpdateRequestData) {
+    try {
+        const response = await window.tachyon.request("lobby/update", data);
+        console.log("Tachyon lobby/update:", response);
+    } catch (error) {
+        console.error("Error with request lobby/update", error);
+        notificationsApi.alert({ text: "Error with request lobby/update", severity: "error" });
+    }
+}
+
+async function requestUpdateClientStatus(data: { isReady?: boolean }) {
+    try {
+        const response = await window.tachyon.request("lobby/updateClientStatus", data);
+        console.log("Tachyon: lobby/updateClientStatus:", response.status);
+    } catch (error) {
+        console.error("Error with request lobby/updateClientStatus", error);
+        notificationsApi.alert({
+            text: "Error with request lobby/updateClientStatus",
+            severity: "error",
+        });
+    }
+}
+
 async function requestUpdateBot(data: LobbyUpdateBotRequestData) {
     try {
         const response = await window.tachyon.request("lobby/updateBot", data);
@@ -490,4 +513,6 @@ export const lobby = {
     requestRemoveBot,
     requestUpdateBot,
     requestLobbyUpdate,
+    requestUpdateClientStatus,
+    requestUpdate,
 };

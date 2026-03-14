@@ -26,6 +26,7 @@ import { subsManager } from "@renderer/store/users.store";
 import { db } from "@renderer/store/db";
 import { battleStore, battleActions } from "@renderer/store/battle.store";
 import { router } from "@renderer/router";
+import { me } from "@renderer/store/me.store";
 
 const i18n = setupI18n();
 
@@ -273,6 +274,21 @@ async function requestAddBot(data: LobbyAddBotRequestData) {
     try {
         const response = await window.tachyon.request("lobby/addBot", data);
         console.log("Tachyon lobby/addBot", response);
+        if (lobbyStore.activeLobby) {
+            const botId = response.data.id;
+            lobbyStore.activeLobby.bots[botId] = {
+                id: botId,
+                hostUserId: me.userId,
+                allyTeam: data.allyTeam,
+                team: "0",
+                player: botId,
+                name: data.name ?? data.shortName,
+                shortName: data.shortName,
+                version: data.version ?? "",
+                options: data.options ?? {},
+            };
+            lobbyStore.activeLobby.botCount = Object.keys(lobbyStore.activeLobby.bots).length;
+        }
     } catch (error) {
         console.error("Error with request lobby/addBot", error);
         notificationsApi.alert({
@@ -286,6 +302,10 @@ async function requestRemoveBot(data: LobbyRemoveBotRequestData) {
     try {
         const response = await window.tachyon.request("lobby/removeBot", data);
         console.log("Tachyon lobby/removeBot:", response);
+        if (lobbyStore.activeLobby && lobbyStore.activeLobby.bots[data.id]) {
+            delete lobbyStore.activeLobby.bots[data.id];
+            lobbyStore.activeLobby.botCount = Object.keys(lobbyStore.activeLobby.bots).length;
+        }
     } catch (error) {
         console.error("Error with request lobby/removeBot", error);
         notificationsApi.alert({

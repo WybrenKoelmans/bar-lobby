@@ -1960,6 +1960,20 @@
                 "description": "Join a multiplayer ranked queue.",
                 "loadingQueues": "Loading matchmaking queues...",
                 "queueError": "Error loading queues",
+                "errors": {
+                    "listRequest": "Tachyon error: matchmaking/list",
+                    "queueListUnavailable": "Failed to retrieve available queues",
+                    "badQueueData": "Bad queue data; refreshing list.",
+                    "downloadsRequired": "You have downloads required to join this queue.",
+                    "versionMismatch": "Queue version changed. Refreshing available queues.",
+                    "queueChangedRetry": "Queue changed, please try joining again",
+                    "queueRequest": "Tachyon error: matchmaking/queue",
+                    "queueRequestFailed": "Error with matchmaking/queue",
+                    "cancelRequest": "Tachyon error: matchmaking/cancel",
+                    "cancelRequestFailed": "Error with matchmaking/cancel",
+                    "readyRequest": "Tachyon error: matchmaking/ready",
+                    "readyRequestFailed": "Error with matchmaking/ready"
+                },
                 "buttons": {
                     "searchGame": "Search game",
                     "joinRequested": "Joining queue",
@@ -1975,6 +1989,8 @@
             "custom": {
                 "title": "Multiplayer Custom Battles",
                 "hostBattle": "Host Battle",
+                "removedFromLobby": "You have been removed from the lobby.",
+                "noLobbiesAvailable": "No games found.",
                 "filters": {
                     "hidePvE": "Hide PvE",
                     "hideLocked": "Hide Locked",
@@ -2206,13 +2222,22 @@
                     "editPresetTeams": "Edit Preset Teams",
                     "fixedPositions": "Fixed positions",
                     "random": "Random",
-                    "close": "Close"
+                    "close": "Close",
+                    "openMapSelector": "Open map selector"
                 },
                 "hostBattle": {
                     "title": "Host Battle",
                     "settingUp": "Setting up a dedicated battle host, this usually takes around 30 seconds",
                     "region": "Region",
-                    "hostButton": "Host Battle"
+                    "hostButton": "Host Battle",
+                    "updateButton": "Update Battle",
+                    "name": "Name",
+                    "startBoxes1": "Startboxes are assigned sequentially to AllyTeams.",
+                    "startBoxes2": "Extra startboxes will be dropped.",
+                    "startBoxes3": "AllyTeams without one are full-map startboxes.",
+                    "allyTeamCount": "AllyTeam Count: ",
+                    "teamsPerAllyTeam": "Teams per AllyTeam: ",
+                    "map": "Map"
                 },
                 "votePanel": {
                     "vote": "Vote:",
@@ -2241,7 +2266,6 @@
                 "teamComponent": {
                     "team": "Team",
                     "addBot": "Add bot",
-                    "chooseBot": "Choose Bot",
                     "join": "Join",
                     "players": "({count} / {maxCount} players)",
                     "scavengers": "Scavengers",
